@@ -1,5 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/public/projects/nuvera/(.*)", "destination": "/assets/images/nuvera/$1" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs"
 }

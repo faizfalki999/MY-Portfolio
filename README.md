@@ -1,128 +1,70 @@
-# Faiz — Professional Portfolio & Creator Site
+# Faiz — Portfolio & Creator Site
 
-A modern, highly modular, aesthetic developer portfolio built with semantic HTML5, CSS custom properties, Tailwind CSS styling, and data-driven JavaScript architecture.
+Faiz's portfolio, built with **Next.js** (App Router, TypeScript) and **Tailwind CSS 4**. Every page is generated as static HTML at build time, and the site deploys to Vercel.
 
 ---
 
-## 📁 Project Directory Structure
+## Run it locally
+
+Needs Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev      # http://localhost:3000, reloads as you edit
+npm run build    # production build; fails on type errors
+npm run start    # serve the production build
+```
+
+---
+
+## Where things live
 
 ```text
-portpo1/
+src/
+├── app/
+│   ├── layout.tsx              # <html>, fonts (Inter, Kanit, Caveat), page title
+│   ├── globals.css             # Tailwind theme (colours, fonts) + custom CSS
+│   ├── page.tsx                # Home page: Home, Projects, About, Contact tabs
+│   └── projects/[slug]/page.tsx  # The one template for every case study page
 │
-├── index.html              # Main HTML entry point with semantic section landmarks
+├── components/
+│   ├── Tabs.tsx                # Header, nav and tab switching (follows the URL: /#projects)
+│   ├── ProjectCard.tsx         # A card on the Projects tab
+│   ├── Lightbox.tsx            # Full-screen image viewer on case study pages
+│   ├── SiteFooter.tsx          # Quote footer
+│   └── icons.tsx               # SVG icons
 │
-├── css/
-│   ├── style.css           # Design tokens (:root variables), global reset & typography
-│   ├── components.css      # Reusable wireframe boxes, navigation indicators & tab transitions
-│   └── responsive.css      # Consolidated media queries & breakpoint overrides
-│
-├── js/
-│   ├── config.js           # Central config (social links, contact info, asset paths)
-│   ├── navigation.js       # Single-page tab state controller & active link switcher
-│   ├── render.js           # Dynamic DOM renderer engine
-│   ├── main.js             # Application initialization bootstrap
-│   │
-│   └── data/
-│       ├── projects.js     # Data store for featured & upcoming projects
-│       ├── videos.js       # Data store for YouTube tutorials & videos
-│       ├── businesses.js   # Data store for business ventures
-│       └── metrics.js      # Data store for hero section stat counters
-│
-├── assets/
-│   ├── images/
-│   │   └── hero.png        # Profile hero image asset
-│   └── documents/
-│       └── CV.docx         # Downloadable CV document
-│
-└── README.md               # Developer setup & editing instructions
+└── data/                       # ← edit content here
+    ├── site.ts                 # Name, WhatsApp, CV, social links, About details
+    ├── projects.ts             # Project cards, in display order
+    ├── caseStudies.ts          # Case study pages, one per project
+    └── types.ts                # The shape of each data entry
+
+public/assets/                  # Images and the CV, served from /assets/...
 ```
 
 ---
 
-## 🚀 Quick Editing Guide
+## Common edits
 
-### 1. How to Add a New Project
-Open `js/data/projects.js` and append a new object to the `PROJECTS_DATA` array:
+### Add a project
 
-```javascript
-{
-  id: "my-new-project",
-  title: "AI Smart Assistant",
-  description: "An autonomous agent assistant integrated with speech synthesis.",
-  tags: ["Python", "FastAPI", "React"],
-  wireframeLabel: "[ AI Assistant ]",
-  featured: true,
-  status: "Completed",
-  link: "https://github.com/faizfalki999"
-}
-```
-*The Projects section on the page will automatically render the new card!*
+1. Put its screenshots in `public/assets/images/<project>/` (for example `cover.png`, `gallery-1.png`).
+2. Add a card to `src/data/projects.ts`. Set `link: "/projects/<slug>"` to point it at its case study, and `liveSite` to link the live website.
+3. Add a case study to `src/data/caseStudies.ts` with the same `slug`. The page `/projects/<slug>` is created automatically from the template; `types.ts` lists every field.
+
+The first project in `projects.ts` is the one featured on the Home tab, and the "Projects Completed" count updates by itself.
+
+### Change contact details or social links
+
+Edit `src/data/site.ts`.
 
 ---
 
-### 2. How to Update Social Links & Contact Info
-Open `js/config.js` and modify the `PORTFOLIO_CONFIG` object:
+## Old links
 
-```javascript
-socialLinks: {
-  github: {
-    name: "GitHub",
-    url: "https://github.com/your-username"
-  },
-  linkedin: {
-    name: "LinkedIn",
-    url: "https://linkedin.com/in/your-profile"
-  }
-}
-```
+The site used to be plain HTML. `next.config.ts` redirects the old addresses, so links shared before the move still work:
 
----
-
-### 3. How to Update Metric Counters
-Open `js/data/metrics.js` and modify the stats:
-
-```javascript
-{
-  id: "projects-completed",
-  value: "15+",
-  label: "Projects Completed"
-}
-```
-
----
-
-### 4. How to Add a YouTube Video
-Open `js/data/videos.js` and append your video object:
-
-```javascript
-{
-  id: "new-video-tutorial",
-  title: "Building Microservices with Node.js",
-  description: "Learn how to split monolithic apps into scalable microservices.",
-  category: "Backend Development",
-  duration: "18:45",
-  link: "https://youtube.com/watch?v=..."
-}
-```
-
----
-
-### 5. How to Change Colors & Design Tokens
-Open `css/style.css` and update the CSS variables defined under `:root`:
-
-```css
-:root {
-  --bg-dark: #09090B;
-  --card-dark: #121214;
-  --accent-purple: #C084FC;
-}
-```
-
----
-
-## 🌐 Deployment
-
-Simply upload all files to any static web host or platform:
-- **GitHub Pages**: Push repository and enable Pages in repository settings.
-- **Vercel**: Run `npx vercel` or link repository.
-- **Netlify**: Drag & drop the directory into Netlify app dashboard.
+- `/projects/nuvera.html` → `/projects/nuvera` (same for every case study)
+- `/index.html` → `/`
+- `/public/projects/nuvera/...` → the Nuvera images
