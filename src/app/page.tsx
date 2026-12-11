@@ -2,7 +2,7 @@ import Image from "next/image";
 import TabShell, { TabButton } from "@/components/Tabs";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
-import { ArrowRight, DownloadIcon, InstagramIcon, WhatsAppIcon, WireIcon } from "@/components/icons";
+import { ArrowRight, DownloadIcon, InstagramIcon, WhatsAppIcon, CodeIcon, UsersIcon, SOCIAL_ICONS } from "@/components/icons";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
 
@@ -43,8 +43,8 @@ const homeCard = "border border-lightBorder rounded-2xl bg-darkCard/10 p-5 flex 
 
 function HomeTab() {
   const metrics = [
-    { value: PROJECTS.length > 0 ? `${PROJECTS.length}+` : "0", label: "Projects Completed" },
-    { value: SITE.followers, label: "Followers Across Platforms" },
+    { value: PROJECTS.length > 0 ? `${PROJECTS.length}+` : "0", label: "Projects Completed", Icon: CodeIcon, tint: "text-blue-400 bg-blue-500/10 border-blue-500/20" },
+    { value: SITE.followers, label: "Followers Across Platforms", Icon: UsersIcon, tint: "text-purple-300 bg-purple-500/10 border-purple-500/20" },
   ];
   const featured = PROJECTS[0];
 
@@ -120,7 +120,9 @@ function HomeTab() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-lightBorder">
           {metrics.map((m, i) => (
             <div key={m.label} className={`flex items-center gap-4 pl-0 ${i > 0 ? "md:pl-6" : "md:pl-4"} pt-4 md:pt-0`}>
-              <WireIcon className="w-12 h-12 rounded-full flex-shrink-0 !border-lightBorder overflow-hidden" />
+              <div className={`w-12 h-12 rounded-full flex-shrink-0 border flex items-center justify-center ${m.tint}`}>
+                <m.Icon />
+              </div>
               <div className="flex flex-col">
                 <span className="text-2xl sm:text-3xl font-bold tracking-tight text-textPrimary">{m.value}</span>
                 <span className="text-xs sm:text-sm text-textSecondary uppercase tracking-wider font-light leading-snug sm:leading-5">{m.label}</span>
@@ -164,7 +166,9 @@ function HomeTab() {
         <div className="border border-lightBorder rounded-2xl bg-darkCard/10 p-5 flex flex-col gap-4 hover:border-textSecondary/25 transition-all">
           <CardLabel dot="bg-amber-500">Connect With Me</CardLabel>
           <div className="flex flex-col gap-2 flex-grow justify-center">
-            {SITE.socialLinks.map((s) => (
+            {SITE.socialLinks.map((s) => {
+              const social = SOCIAL_ICONS[s.name];
+              return (
               <a
                 key={s.name}
                 href={s.url}
@@ -173,12 +177,15 @@ function HomeTab() {
                 className="flex items-center justify-between border border-lightBorder hover:border-textPrimary/40 rounded-xl p-3 bg-darkCard/25 hover:bg-white/5 transition-all text-sm group"
               >
                 <div className="flex items-center gap-3">
-                  <WireIcon />
+                  <span className={`w-8 h-8 rounded-lg border border-lightBorder bg-white/[0.03] flex items-center justify-center text-textSecondary transition-colors ${social?.hover ?? ""}`}>
+                    {social && <social.Icon className="w-4 h-4 fill-current" />}
+                  </span>
                   <span className="font-medium text-textSecondary group-hover:text-textPrimary transition-colors">{s.name}</span>
                 </div>
                 <ArrowRight className="w-4 h-4 text-textMuted group-hover:text-textPrimary transition-colors" />
               </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
