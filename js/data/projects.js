@@ -21,7 +21,7 @@ const PROJECTS_DATA = [
     link: "./projects/nuvera.html",
     liveSite: "https://nuveraskincare.com",
     client: "Nuvera Skincare, Lahore, Pakistan (skincare, body care, hair removal, fragrances)",
-    role: "Web designer and developer (store design, setup, and launch). [Confirm whether to mention Dice Digital here.]",
+    role: "Web designer and developer (store design, setup, and launch).",
     summary: "A custom-designed Shopify store for a Pakistani skincare brand, replacing its old AI-built website. It includes a full product catalogue, cash-on-delivery checkout, courier integration, and launch-ready SEO.",
     highlights: [
       "Custom Shopify theme built on Dawn, with polished homepage, FAQ, About, and Contact pages",
@@ -32,6 +32,50 @@ const PROJECTS_DATA = [
       "Custom domain with DNS and SSL, plus SEO titles, meta descriptions, and image alt text"
     ],
     techStack: ["Shopify", "Liquid", "JSON templates", "Shopify Admin GraphQL API", "Shopify CLI"]
+  },
+  {
+    id: "vayaosa-coming-soon",
+    title: "Vayaosa: Coming Soon Page",
+    description: "A luxury pre-launch page for the Vayaosa brand with an interactive 3D monogram. Waitlist signups are saved to a Postgres database and get an automatic welcome email.",
+    tags: ["JAVASCRIPT", "THREE.JS", "SERVERLESS", "POSTGRES", "UI/UX"],
+    wireframeLabel: "[Vayaosa]",
+    featured: true,
+    comingSoon: false,
+    badgeText: "Live",
+    status: "Completed",
+    image: "./assets/images/vayaosa-hero.png",
+    hoverImage: "./assets/images/vayaosa-preview.png",
+    link: "./projects/vayaosa.html",
+    liveSite: "https://vayaosa.com"
+  },
+  {
+    id: "conceptlab-solutions",
+    title: "ConceptLab Solutions",
+    description: "A Next.js website for a software company offering legacy modernization, custom .NET development, system integration, and AI automation, with an animated services hero and project enquiry form.",
+    tags: ["NEXT.JS", "REACT", "TYPESCRIPT", "TAILWIND", "FRAMER MOTION"],
+    wireframeLabel: "[ConceptLab]",
+    featured: true,
+    comingSoon: false,
+    badgeText: "Live",
+    status: "Completed",
+    image: "./assets/images/conceptlab/cover.png",
+    hoverImage: "./assets/images/conceptlab/preview.png",
+    link: "./projects/conceptlab.html",
+    liveSite: "https://conceptlab-gold.vercel.app"
+  },
+  {
+    id: "repairpos",
+    title: "RepairPOS: Mobile Repair Shop App",
+    description: "An offline Android point-of-sale app for phone repair shops. Staff log jobs in a few taps, print thermal slips with QR codes, send WhatsApp updates, and track bills, parts, dealer credit and daily reports, in English or Roman Urdu.",
+    tags: ["FLUTTER", "DART", "ANDROID", "SQLITE", "OFFLINE-FIRST"],
+    wireframeLabel: "[RepairPOS]",
+    featured: true,
+    comingSoon: false,
+    badgeText: "Android App",
+    status: "Completed",
+    image: "./assets/images/repairpos-hero.png",
+    hoverImage: "./assets/images/repairpos-preview.png",
+    link: "./projects/repairpos.html"
   },
   {
     id: "airways-travel-tours",
@@ -45,13 +89,14 @@ const PROJECTS_DATA = [
     status: "Completed",
     image: "./assets/images/airways-hero.png",
     hoverImage: "./assets/images/airways-preview.png",
-    link: "https://airwaystravelandtours.com"
+    link: "./projects/airways.html",
+    liveSite: "https://airwaystravelandtours.com"
   },
   {
     id: "valorant-poster-generator",
     title: "Valorant Poster Generator",
     description: "A local poster studio & layout editor for building high-res Night Market banners with batch image processing, custom skin positioning, and price/discount customization.",
-    tags: ["JAVASCRIPT", "CANVAS", "TOOLING", "AUTOMATION"],
+    tags: ["PYTHON", "FLASK", "PILLOW", "GOOGLE SHEETS", "AUTOMATION"],
     wireframeLabel: "[Valorant Poster Studio]",
     featured: true,
     comingSoon: false,
@@ -59,7 +104,9 @@ const PROJECTS_DATA = [
     status: "Completed",
     image: "./assets/images/valorant-poster-cover.jpg",
     hoverImage: "./assets/images/valorant-poster-preview.png",
-    link: "https://github.com/faizfalki999/Valorant_poster_maker"
+    link: "./projects/valorant-poster-generator.html",
+    liveSite: "https://github.com/faizfalki999/Valorant_poster_maker",
+    liveLabel: "GitHub"
   },
   {
     id: "printprox-kiosk",
@@ -73,7 +120,7 @@ const PROJECTS_DATA = [
     status: "Completed",
     image: "./assets/images/printprox-kiosk.png",
     hoverImage: "./assets/images/printprox-upload.png",
-    link: "https://github.com/faizfalki999"
+    link: "./projects/printprox.html"
   },
   {
     id: "creative-web-studio",
@@ -87,7 +134,8 @@ const PROJECTS_DATA = [
     status: "Completed",
     image: "./assets/images/betryd-preview.png",
     hoverImage: "./assets/images/betryd-signup-modal.png",
-    link: "https://www.betryd.com"
+    link: "./projects/betryd.html",
+    liveSite: "https://www.betryd.com"
   },
   {
     id: "haseeb-creative-portfolio",
@@ -101,13 +149,14 @@ const PROJECTS_DATA = [
     status: "Completed",
     image: "./assets/images/haseeb-portfolio-hero.png",
     hoverImage: "./assets/images/haseeb-portfolio-preview.png",
-    link: "https://haseeb-creative.vercel.app"
+    link: "./projects/haseeb-portfolio.html",
+    liveSite: "https://haseeb-creative.vercel.app"
   },
   {
     id: "taqi-multimedia-portfolio",
     title: "Taqi Haider Portfolio",
     description: "A grid-editorial multimedia design portfolio featuring bold streetwear typography, dynamic 2D vector animation, branding identity systems, and motion showcases.",
-    tags: ["MULTIMEDIA", "MOTION", "BRANDING", "2D ANIMATION"],
+    tags: ["HTML5", "JAVASCRIPT", "FIREBASE", "CLOUDINARY", "CMS"],
     wireframeLabel: "[Taqi Portfolio]",
     featured: true,
     comingSoon: false,
@@ -115,7 +164,8 @@ const PROJECTS_DATA = [
     status: "Completed",
     image: "./assets/images/taqi-portfolio-hero.png",
     hoverImage: "./assets/images/taqi-portfolio-preview.png",
-    link: "https://taqis-protfolio.vercel.app"
+    link: "./projects/taqi-portfolio.html",
+    liveSite: "https://taqis-protfolio.vercel.app"
   }
 ];
 

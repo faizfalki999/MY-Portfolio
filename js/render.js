@@ -92,6 +92,8 @@ function renderProjects() {
       badgeStyle = 'text-amber-300 bg-amber-950/80 border-amber-500/30';
     } else if (project.badgeText === 'Live') {
       badgeStyle = 'text-emerald-300 bg-emerald-950/80 border-emerald-500/30';
+    } else if (project.badgeText) {
+      badgeStyle = 'text-sky-300 bg-sky-950/80 border-sky-500/30';
     }
 
     if (project.inProgress || project.comingSoon) {
@@ -145,8 +147,8 @@ function renderProjects() {
         <div class="mt-6 pt-3 border-t border-lightBorder/50 flex items-center justify-between gap-3 text-xs text-textSecondary font-semibold uppercase tracking-wider">
           <span class="truncate">${project.tags.join(' • ')}</span>
           <div class="flex items-center gap-3 shrink-0">
-            ${project.liveSite ? `<a href="${project.liveSite}" target="_blank" rel="noopener noreferrer" class="text-textSecondary hover:text-white transition-colors">Live ↗</a>` : ''}
-            <a href="${project.link}" ${targetAttr} class="text-white hover:underline flex items-center gap-1 shrink-0 whitespace-nowrap">${linkText} →</a>
+            ${project.liveSite ? `<a href="${project.liveSite}" target="_blank" rel="noopener noreferrer" class="text-textSecondary hover:text-white transition-colors">${project.liveLabel || 'Live'} ↗</a>` : ''}
+            ${project.link ? `<a href="${project.link}" ${targetAttr} class="text-white hover:underline flex items-center gap-1 shrink-0 whitespace-nowrap">${linkText} →</a>` : ''}
           </div>
         </div>
       </div>
